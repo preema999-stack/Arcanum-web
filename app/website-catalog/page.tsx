@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -119,6 +119,10 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     summary:
       'Hyper-responsive touch point-of-sale terminal with visual table ordering (Dine-in, Takeaway, Delivery), one-tap split check billing, quick-fire kitchen routing, promo discounts, and offline-first database synchronization.',
     imageSrc: '/arc_pos_desktop.jpg',
+    layouts: [
+      { label: 'Light Mode', imageSrc: '/arc_pos_desktop.jpg' },
+      { label: 'Dark Mode', imageSrc: '/arc_pos_dark.jpg' },
+    ],
     tabletImageSrc: '/arc_pos_tablet.png',
     mobileImageSrc: '/arc_pos_mobile.png',
     deliverables: [
@@ -454,6 +458,28 @@ export default function StandaloneLightWebsiteCatalogPage() {
     setActiveIndex((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length);
   };
 
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    if ((e.target as HTMLElement)?.closest('[data-no-swipe]')) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current) return;
+    const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+  };
+
   // RFP Form state
   const [rfpSubmitted, setRfpSubmitted] = useState(false);
   const [rfpSubmitting, setRfpSubmitting] = useState(false);
@@ -530,9 +556,9 @@ export default function StandaloneLightWebsiteCatalogPage() {
   }, []);
 
   return (
-    <div className="min-h-screen lg:h-screen w-full bg-[#f8fafc] text-slate-900 font-sans selection:bg-blue-600/15 selection:text-blue-900 flex flex-col antialiased overflow-x-hidden lg:overflow-hidden">
+    <div className="relative min-h-screen lg:h-screen w-full bg-[#f8fafc] text-slate-900 font-sans selection:bg-blue-600/15 selection:text-blue-900 flex flex-col antialiased overflow-x-hidden lg:overflow-hidden">
       {/* Subtle Warm Studio Background Gradient */}
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[550px] bg-gradient-to-b from-blue-50/60 via-slate-100/40 to-transparent pointer-events-none rounded-full blur-3xl" />
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[550px] bg-gradient-to-b from-blue-50/60 via-slate-100/40 to-transparent pointer-events-none rounded-full blur-3xl z-0" />
 
       {/* ========================================================= */}
       {/* 1. STANDALONE LIGHT-MODE TOP NAVIGATION BAR */}
@@ -603,7 +629,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
       {/* ========================================================= */}
       {/* 2. FILTER PILLS & MOCKUP SWITCHER BAR - FULLY RESPONSIVE */}
       {/* ========================================================= */}
-      <div className="bg-white/90 border-b border-slate-200 px-3 sm:px-8 lg:px-12 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 font-mono text-xs backdrop-blur-md shrink-0">
+      <div className="relative z-30 bg-white/90 border-b border-slate-200 px-3 sm:px-8 lg:px-12 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 font-mono text-xs backdrop-blur-md shrink-0">
         {/* Disciplines Filter Row */}
         <div className="flex items-center space-x-1.5 overflow-x-auto no-scrollbar w-full md:w-auto py-0.5">
           <span className="text-[10px] uppercase tracking-wider text-slate-400 mr-1 flex items-center space-x-1 font-semibold shrink-0">
@@ -734,7 +760,11 @@ export default function StandaloneLightWebsiteCatalogPage() {
 
       {/* ========================================================= */}
       {/* ========================================================= */}
-      <main className="flex-1 w-full px-3 sm:px-8 lg:px-12 xl:px-16 flex flex-col justify-between py-3 sm:py-5">
+      <main
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative z-10 flex-1 w-full px-3 sm:px-8 lg:px-12 xl:px-16 flex flex-col justify-between py-3 sm:py-5"
+      >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-14 items-center my-0 lg:my-auto w-full">
             {/* Left Column: Project Case Study Specs */}
             <div className="lg:col-span-5 space-y-3 sm:space-y-4">
@@ -1162,7 +1192,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
             </div>
 
             {/* Thumbnail Quick Selector Strip - Smooth horizontal scroll on mobile, flex auto-distribution on desktop */}
-            <div className="w-full flex-1 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+            <div data-no-swipe className="w-full flex-1 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
               {filteredProjects.map((p, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (
@@ -1202,7 +1232,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
           <span className="text-slate-300 hidden sm:inline">•</span>
           <a href="mailto:info@arcanum.ae" className="text-blue-600 hover:underline">info@arcanum.ae</a>
           <span className="text-slate-300">•</span>
-          <span>+971 4 397 5002</span>
+          <a href="tel:+971503911730" className="hover:text-blue-600 transition-colors">+971 503911730</a>
           <span className="hidden md:inline text-slate-300">•</span>
           <span className="hidden md:inline">Dubai, UAE</span>
         </div>
