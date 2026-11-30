@@ -370,8 +370,10 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
       'Comprehensive enterprise resource planning (ERP) platform featuring real-time executive finance dashboards, monthly balance growth tracking (+38.33% MoM), card statement reconciliations, recent transaction audit ledgers, and automated budget controls across procurement, inventory, sales, HR/payroll, and fixed assets.',
     imageSrc: '/arc_x1_erp_desktop.jpg',
     layouts: [
-      { label: 'Sidebar Layout', imageSrc: '/arc_x1_erp_desktop.jpg' },
-      { label: 'Topbar Layout', imageSrc: '/arc_x1_erp_topbar.jpg' },
+      { label: 'Sidebar Light', imageSrc: '/arc_x1_erp_desktop.jpg' },
+      { label: 'Topbar Light', imageSrc: '/arc_x1_erp_topbar.jpg' },
+      { label: 'Sidebar Dark', imageSrc: '/arc_x1_erp_dark.jpg' },
+      { label: 'Topbar Dark', imageSrc: '/arc_x1_erp_topbar_dark.jpg' },
     ],
     deliverables: [
       'Real-Time Corporate Finance Dashboard & 12-Month Growth Curves',
