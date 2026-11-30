@@ -942,7 +942,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                     {/* 2. Left Foreground: Silver iPad Pro Mockup (Clickable to switch mode) */}
                     <div
                       onClick={() => setDeviceMode('ipad')}
-                      className="absolute left-0 sm:-left-4 md:-left-6 bottom-0 w-[76px] xs:w-[88px] sm:w-[150px] md:w-[190px] z-20 shadow-2xl transition-transform hover:scale-105 duration-300 cursor-pointer"
+                      className="absolute left-0 sm:-left-4 md:-left-6 bottom-0 w-[76px] xs:w-[88px] sm:w-[150px] md:w-[190px] z-20 transition-transform hover:scale-105 duration-300 cursor-pointer"
                       title="Click to focus on iPad View"
                     >
                       <div className="rounded-xl sm:rounded-2xl border-2 border-slate-300 bg-slate-100 p-1 sm:p-2 shadow-2xl ring-1 ring-slate-200/50">
@@ -950,7 +950,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                           <img
                             src={activeProject.tabletImageSrc || activeProject.imageSrc}
                             alt="Tablet View"
-                            className={`w-full h-full object-contain ${activeProject.category === 'RMS' ? 'bg-[#141416]' : 'bg-slate-50'} object-top`}
+                            className={`w-full h-full object-cover ${activeProject.category === 'RMS' ? 'bg-[#141416]' : 'bg-slate-50'} object-top`}
                           />
                           <div className="absolute top-1 left-1 text-[6px] sm:text-[7px] font-mono text-slate-700 bg-white/95 px-1 py-0.5 rounded shadow-2xs border border-slate-200 font-semibold">
                             iPad
@@ -962,7 +962,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                     {/* 3. Right Foreground: Silver iPhone 16 Pro Mockup (Clickable to switch mode) */}
                     <div
                       onClick={() => setDeviceMode('iphone')}
-                      className="absolute right-0 sm:-right-2 md:-right-4 bottom-1 sm:bottom-4 w-[52px] xs:w-[60px] sm:w-[100px] md:w-[125px] z-30 shadow-2xl transition-transform hover:scale-105 duration-300 cursor-pointer"
+                      className="absolute right-0 sm:-right-2 md:-right-4 bottom-1 sm:bottom-4 w-[52px] xs:w-[60px] sm:w-[100px] md:w-[125px] z-30 transition-transform hover:scale-105 duration-300 cursor-pointer"
                       title="Click to focus on Phone View"
                     >
                       <div className="rounded-2xl sm:rounded-3xl border-2 border-slate-300 bg-slate-100 p-1 sm:p-1.5 shadow-2xl ring-1 ring-slate-200/50">
@@ -970,7 +970,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                           <img
                             src={activeProject.mobileImageSrc || activeProject.imageSrc}
                             alt="Mobile View"
-                            className={`w-full h-full object-contain ${activeProject.category === 'RMS' ? 'bg-[#141416]' : 'bg-slate-50'} object-top`}
+                            className={`w-full h-full object-cover ${activeProject.category === 'RMS' ? 'bg-[#141416]' : 'bg-slate-50'} object-top`}
                           />
                         </div>
                       </div>
