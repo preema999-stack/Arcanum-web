@@ -87,6 +87,10 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     summary:
       'Executive restaurant management console providing holding administrators with live fulfillment revenue breakdowns (Dine-in 42%, Delivery 20%, Takeaway 20%, Fast Counter 18%), real-time dining room table status (9 Available, 7 Occupied, 2 Reserved), top-selling menu dish tracking, and centralized multi-branch operations.',
     imageSrc: '/arc_rms_console.jpg',
+    layouts: [
+      { label: 'Light Mode', imageSrc: '/arc_rms_console.jpg' },
+      { label: 'Dark Mode', imageSrc: '/arc_rms_dark.jpg' },
+    ],
     deliverables: [
       'Multi-Branch Real-Time Sales & Fulfillment Channels (Dine, Delivery, Takeaway)',
       'Live Table Status & Occupancy Floorplan (9 Available, 7 Occupied, 2 Reserved)',
