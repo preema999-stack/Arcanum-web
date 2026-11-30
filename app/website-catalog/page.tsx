@@ -942,11 +942,11 @@ export default function StandaloneLightWebsiteCatalogPage() {
                     {/* 2. Left Foreground: Silver iPad Pro Mockup (Clickable to switch mode) */}
                     <div
                       onClick={() => setDeviceMode('ipad')}
-                      className="absolute left-0 sm:-left-4 md:-left-6 bottom-0 w-[76px] xs:w-[88px] sm:w-[150px] md:w-[190px] z-20 transition-transform hover:scale-105 duration-300 cursor-pointer"
+                      className="absolute left-0 sm:-left-4 md:-left-6 bottom-0 w-[96px] xs:w-[112px] sm:w-[185px] md:w-[235px] z-20 transition-transform hover:scale-105 duration-300 cursor-pointer"
                       title="Click to focus on iPad View"
                     >
                       <div className="rounded-xl sm:rounded-2xl border-2 border-slate-300 bg-slate-100 p-1 sm:p-2 shadow-2xl ring-1 ring-slate-200/50">
-                        <div className="relative aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200">
+                        <div className="relative aspect-[4/3] rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200">
                           <img
                             src={activeProject.tabletImageSrc || activeProject.imageSrc}
                             alt="Tablet View"
@@ -1081,7 +1081,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
               {/* ---------------------------------------------------- */}
               {/* OPTION C: SOLO SILVER IPAD PRO FOCUS (Full Scrollable & Legible) */}
               {effectiveDeviceMode === 'ipad' && (
-                <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[480px] lg:max-w-[540px] px-1 sm:px-2 mx-auto">
+                <div className="w-full max-w-[340px] xs:max-w-[400px] sm:max-w-[540px] lg:max-w-[640px] px-1 sm:px-2 mx-auto">
                   <div className="rounded-2xl sm:rounded-3xl border-2 border-slate-300 bg-slate-100 p-2 sm:p-3 shadow-2xl">
                     {/* iPadOS Header Bar */}
                     <div className="flex items-center justify-between px-1.5 sm:px-2 py-1 mb-1 text-[9px] sm:text-[10px] font-mono text-slate-600">
@@ -1112,8 +1112,8 @@ export default function StandaloneLightWebsiteCatalogPage() {
                       </button>
                     </div>
 
-                    {/* Scrollable iPad Screen */}
-                    <div className="relative h-[340px] xs:h-[390px] sm:h-[460px] lg:h-[520px] rounded-xl sm:rounded-2xl overflow-y-auto overscroll-contain no-scrollbar bg-white border border-slate-200 shadow-inner">
+                    {/* Scrollable iPad Screen (Landscape) */}
+                    <div className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-y-auto overscroll-contain no-scrollbar bg-white border border-slate-200 shadow-inner">
                       <img
                         src={activeProject.tabletImageSrc || activeProject.imageSrc}
                         alt={activeProject.title}
