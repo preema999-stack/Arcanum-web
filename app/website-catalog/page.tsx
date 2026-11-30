@@ -233,7 +233,7 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
       'Shakespeare Middle East brings over two decades of fairytale charm, vintage elegance, warm chandeliers, and beloved cafe dining to Dubai and the UAE with handcrafted pastries, seasonal summer menus, and signature culinary creations.',
     imageSrc: '/shakespeare_desktop.png',
     tabletImageSrc: '/shakespeare_tablet.jpg',
-    mobileImageSrc: '/shakespeare_mobile.png',
+    mobileImageSrc: '/shakespeare_mobile.jpg',
     mockUrl: 'https://shakespeare.ae',
     liveUrl: 'https://shakespeare.ae/',
     deliverables: [
