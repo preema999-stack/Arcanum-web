@@ -122,6 +122,15 @@ html.lenis, html.lenis body {
   background: #196ca0;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Selection Highlight */
 ::selection {
   background-color: rgba(35, 132, 186, 0.18);

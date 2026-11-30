@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -55,6 +55,7 @@ export interface ClientCaseStudy {
   tagline: string;
   summary: string;
   imageSrc: string;
+  layouts?: { label: string; imageSrc: string }[];
   tabletImageSrc?: string;
   mobileImageSrc?: string;
   videoSrc?: string;
@@ -85,7 +86,7 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     tagline: 'Multi-Branch Restaurant Management Console & Real-Time Operations',
     summary:
       'Executive restaurant management console providing holding administrators with live fulfillment revenue breakdowns (Dine-in 42%, Delivery 20%, Takeaway 20%, Fast Counter 18%), real-time dining room table status (9 Available, 7 Occupied, 2 Reserved), top-selling menu dish tracking, and centralized multi-branch operations.',
-    imageSrc: '/arc_rms_console.png',
+    imageSrc: '/arc_rms_console.jpg',
     deliverables: [
       'Multi-Branch Real-Time Sales & Fulfillment Channels (Dine, Delivery, Takeaway)',
       'Live Table Status & Occupancy Floorplan (9 Available, 7 Occupied, 2 Reserved)',
@@ -117,7 +118,7 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     tagline: 'High-Velocity Touchscreen Billing, Split Checks & Kitchen Dispatch',
     summary:
       'Hyper-responsive touch point-of-sale terminal with visual table ordering (Dine-in, Takeaway, Delivery), one-tap split check billing, quick-fire kitchen routing, promo discounts, and offline-first database synchronization.',
-    imageSrc: '/arc_pos_desktop.png',
+    imageSrc: '/arc_pos_desktop.jpg',
     tabletImageSrc: '/arc_pos_tablet.png',
     mobileImageSrc: '/arc_pos_mobile.png',
     deliverables: [
@@ -260,7 +261,7 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     imageSrc: '/gibran_desktop.png',
     tabletImageSrc: '/gibran_tablet.jpg',
     mobileImageSrc: '/gibran_mobile.jpg',
-    videoSrc: '/gibraaan.mp4',
+    videoSrc: '/Screen Recording 2026-11-30 154318.mp4',
     mockUrl: 'https://gibran.ae',
     deliverables: [
       'Interactive Table Reservation & Sanctuary Guest Booking Engine',
@@ -359,7 +360,11 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     tagline: 'Corporate Financial Analytics, Multi-Entity Ledger & Operations',
     summary:
       'Comprehensive enterprise resource planning (ERP) platform featuring real-time executive finance dashboards, monthly balance growth tracking (+38.33% MoM), card statement reconciliations, recent transaction audit ledgers, and automated budget controls across procurement, inventory, sales, HR/payroll, and fixed assets.',
-    imageSrc: '/arc_x1_erp_desktop.png',
+    imageSrc: '/arc_x1_erp_desktop.jpg',
+    layouts: [
+      { label: 'Sidebar Layout', imageSrc: '/arc_x1_erp_desktop.jpg' },
+      { label: 'Topbar Layout', imageSrc: '/arc_x1_erp_topbar.jpg' },
+    ],
     deliverables: [
       'Real-Time Corporate Finance Dashboard & 12-Month Growth Curves',
       'Statement Tracking & Automated Reconciliation (Card Limit, Spent, Minimum)',
@@ -385,6 +390,7 @@ const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
 export default function StandaloneLightWebsiteCatalogPage() {
   // State
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeLayoutIndex, setActiveLayoutIndex] = useState(0);
   const [deviceMode, setDeviceMode] = useState<DeviceMode>('trio');
   const [selectedFilter, setSelectedFilter] = useState<'All' | 'RMS' | 'Websites' | 'Project Management' | 'ERP'>('All');
   const [rmsSubFilter, setRmsSubFilter] = useState<'All' | 'RMS' | 'POS'>('All');
@@ -422,6 +428,11 @@ export default function StandaloneLightWebsiteCatalogPage() {
 
   const activeProject = filteredProjects[activeIndex] || filteredProjects[0] || LUXURY_PORTFOLIO_PROJECTS[0];
   const activeDisplayNumber = String(activeIndex + 1).padStart(2, '0');
+  const activeDesktopImage = activeProject.layouts?.[activeLayoutIndex]?.imageSrc || activeProject.imageSrc;
+
+  useEffect(() => {
+    setActiveLayoutIndex(0);
+  }, [activeProject.id]);
 
   // For ERP and RMS systems (ARC RMS & ARC POS), consoles are strictly workstation / laptop interfaces
   const isLaptopOnly = activeProject.category === 'ERP' || activeProject.category === 'RMS' || activeProject.id === 'arc-rms' || activeProject.id === 'arc-pos';
@@ -842,7 +853,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                             />
                           ) : (
                             <img
-                              src={activeProject.imageSrc}
+                              src={activeDesktopImage}
                               alt={activeProject.title}
                               className="absolute inset-0 w-full h-full object-cover object-top"
                             />
@@ -941,7 +952,26 @@ export default function StandaloneLightWebsiteCatalogPage() {
               {/* ---------------------------------------------------- */}
               {/* OPTION B: SOLO SILVER MACBOOK PRO FOCUS (Full Scrollable & Responsive) */}
               {effectiveDeviceMode === 'macbook' && (
-                <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[540px] lg:max-w-[660px] shadow-2xl px-1 sm:px-2 mx-auto">
+                <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[540px] lg:max-w-[660px] px-1 sm:px-2 mx-auto">
+                  {activeProject.layouts && activeProject.layouts.length > 1 && (
+                    <div className="flex items-center justify-center gap-1.5 mb-2.5">
+                      <div className="inline-flex items-center p-1 rounded-xl bg-white/90 border border-slate-200 shadow-xs font-mono text-[10px] sm:text-[11px]">
+                        {activeProject.layouts.map((layout, idx) => (
+                          <button
+                            key={layout.label}
+                            onClick={() => setActiveLayoutIndex(idx)}
+                            className={`px-2.5 py-1 rounded-lg transition-all font-semibold ${
+                              activeLayoutIndex === idx
+                                ? 'bg-blue-600 text-white shadow-2xs'
+                                : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            {layout.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="rounded-t-xl sm:rounded-t-2xl border-2 border-slate-300 bg-slate-100 p-1.5 sm:p-2.5 pb-0 shadow-2xl">
                     <div className="h-2.5 sm:h-3 flex items-center justify-center mb-1">
                       <div className="h-1 sm:h-1.5 w-1 sm:w-1.5 rounded-full bg-slate-400 ring-1 ring-slate-300" />
@@ -999,7 +1029,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                         />
                       ) : (
                         <img
-                          src={activeProject.imageSrc}
+                          src={activeDesktopImage}
                           alt={activeProject.title}
                           className="w-full h-auto block object-top"
                         />
@@ -1015,7 +1045,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
               {/* ---------------------------------------------------- */}
               {/* OPTION C: SOLO SILVER IPAD PRO FOCUS (Full Scrollable & Legible) */}
               {effectiveDeviceMode === 'ipad' && (
-                <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[480px] lg:max-w-[540px] shadow-2xl px-1 sm:px-2 mx-auto">
+                <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[480px] lg:max-w-[540px] px-1 sm:px-2 mx-auto">
                   <div className="rounded-2xl sm:rounded-3xl border-2 border-slate-300 bg-slate-100 p-2 sm:p-3 shadow-2xl">
                     {/* iPadOS Header Bar */}
                     <div className="flex items-center justify-between px-1.5 sm:px-2 py-1 mb-1 text-[9px] sm:text-[10px] font-mono text-slate-600">
@@ -1066,7 +1096,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
               {/* ---------------------------------------------------- */}
               {/* OPTION D: SOLO IPHONE 16 PRO FOCUS (Full Scrollable & Legible) */}
               {effectiveDeviceMode === 'iphone' && (
-                <div className="w-full max-w-[280px] xs:max-w-[305px] sm:max-w-[325px] lg:max-w-[340px] shadow-2xl px-1 sm:px-2 mx-auto">
+                <div className="w-full max-w-[280px] xs:max-w-[305px] sm:max-w-[325px] lg:max-w-[340px] px-1 sm:px-2 mx-auto">
                   <div className="rounded-[36px] sm:rounded-[44px] border-4 border-slate-300 bg-slate-100 p-2 sm:p-2.5 shadow-2xl">
                     {/* iPhone Top Status Bar */}
                     <div className="h-5 sm:h-6 flex items-center justify-between px-2.5 sm:px-3 mb-1 text-[9px] sm:text-[10px] font-mono text-slate-700 font-bold">
@@ -1510,29 +1540,50 @@ export default function StandaloneLightWebsiteCatalogPage() {
               {/* Scrollable Content Canvas */}
               <div className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 bg-slate-100/60 flex items-start justify-center">
                 {lightboxView === 'desktop' && (
-                  <div className="w-full max-w-5xl bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden">
-                    <div className="h-6 bg-slate-100 border-b border-slate-200 px-3 flex items-center space-x-1.5">
-                      <span className="h-2 w-2 rounded-full bg-rose-400" />
-                      <span className="h-2 w-2 rounded-full bg-amber-400" />
-                      <span className="text-[10px] font-mono text-slate-500 ml-2">
-                        {activeProject.mockUrl ? activeProject.mockUrl.replace(/^https?:\/\//, '') : activeProject.title}
-                      </span>
-                    </div>
-                    {activeProject.videoSrc ? (
-                      <video
-                        src={activeProject.videoSrc}
-                        controls
-                        autoPlay
-                        loop
-                        className="w-full h-auto block"
-                      />
-                    ) : (
-                      <img
-                        src={activeProject.imageSrc}
-                        alt={activeProject.title}
-                        className="w-full h-auto block object-top"
-                      />
+                  <div className="w-full max-w-5xl space-y-3">
+                    {activeProject.layouts && activeProject.layouts.length > 1 && (
+                      <div className="flex items-center justify-center">
+                        <div className="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200 shadow-xs font-mono text-xs">
+                          {activeProject.layouts.map((layout, idx) => (
+                            <button
+                              key={layout.label}
+                              onClick={() => setActiveLayoutIndex(idx)}
+                              className={`px-3 py-1 rounded-lg transition-all font-semibold ${
+                                activeLayoutIndex === idx
+                                  ? 'bg-blue-600 text-white shadow-2xs'
+                                  : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                            >
+                              {layout.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     )}
+                    <div className="w-full bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden">
+                      <div className="h-6 bg-slate-100 border-b border-slate-200 px-3 flex items-center space-x-1.5">
+                        <span className="h-2 w-2 rounded-full bg-rose-400" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400" />
+                        <span className="text-[10px] font-mono text-slate-500 ml-2">
+                          {activeProject.mockUrl ? activeProject.mockUrl.replace(/^https?:\/\//, '') : activeProject.title}
+                        </span>
+                      </div>
+                      {activeProject.videoSrc ? (
+                        <video
+                          src={activeProject.videoSrc}
+                          controls
+                          autoPlay
+                          loop
+                          className="w-full h-auto block"
+                        />
+                      ) : (
+                        <img
+                          src={activeDesktopImage}
+                          alt={activeProject.title}
+                          className="w-full h-auto block object-top"
+                        />
+                      )}
+                    </div>
                   </div>
                 )}
 
