@@ -3,9 +3,9 @@ import { CatalogFilter, ClientCaseStudy } from '../types';
 export const FILTER_TABS: { label: string; value: CatalogFilter }[] = [
   { label: 'All Systems', value: 'All' },
   { label: 'RMS', value: 'RMS' },
+  { label: 'ERP', value: 'ERP' },
   { label: 'Websites', value: 'Websites' },
   { label: 'Project Management', value: 'Project Management' },
-  { label: 'ERP', value: 'ERP' },
 ];
 
 export const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
