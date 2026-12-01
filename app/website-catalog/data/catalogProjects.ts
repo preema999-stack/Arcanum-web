@@ -130,8 +130,8 @@ export const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     summary:
       'Supplying genuine & aftermarket European truck and trailer parts across UAE, GCC and Africa — with five decades of distribution expertise.',
     imageSrc: '/capco_desktop.png',
-    tabletImageSrc: '/capco_tablet.png',
-    mobileImageSrc: '/capco_mobile.png',
+    tabletImageSrc: '/capco_tablet.jpg',
+    mobileImageSrc: '/capco_mobile.jpg',
     mockUrl: 'https://capcollc.ae',
     liveUrl: 'https://capcollc.ae/',
     deliverables: [
