@@ -94,9 +94,9 @@ export const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     tagline: 'Connecting Global Pharmaceutical Innovators with UAE Healthcare',
     summary:
       'Premier licensed pharmaceutical wholesaler and medicine supplier founded in 1993, empowering hospitals, clinics, and pharmacies across all 7 Emirates with temperature-controlled supply chain and Tatmeen GS1 compliance.',
-    imageSrc: '/emirates_drugs_store_desktop.png',
-    tabletImageSrc: '/emirates_drugs_store_tablet.png',
-    mobileImageSrc: '/emirates_drugs_store_mobile.png',
+    imageSrc: '/emirates_drugs_store_desktop.jpg',
+    tabletImageSrc: '/emirates_drugs_store_tablet.jpg',
+    mobileImageSrc: '/emirates_drugs_store_mobile.jpg',
     mockUrl: 'https://emirates-store.vercel.app',
     liveUrl: 'https://emirates-store.vercel.app/',
     deliverables: [
