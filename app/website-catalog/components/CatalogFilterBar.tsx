@@ -9,6 +9,7 @@ interface CatalogFilterBarProps {
   rmsSubFilter: RmsSubFilter;
   onSelectRmsSubFilter: (subFilter: RmsSubFilter) => void;
   isLaptopOnly: boolean;
+  hasTabletView: boolean;
   effectiveDeviceMode: DeviceMode;
   onSelectDeviceMode: (mode: DeviceMode) => void;
 }
@@ -37,6 +38,7 @@ export function CatalogFilterBar({
   rmsSubFilter,
   onSelectRmsSubFilter,
   isLaptopOnly,
+  hasTabletView,
   effectiveDeviceMode,
   onSelectDeviceMode,
 }: CatalogFilterBarProps) {
@@ -102,7 +104,7 @@ export function CatalogFilterBar({
           </div>
         ) : (
           <div className="flex items-center p-0.5 sm:p-1 rounded-xl bg-slate-100 border border-slate-200">
-            {DEVICE_BUTTONS.map(({ mode, label, title, Icon }) => (
+            {DEVICE_BUTTONS.filter(({ mode }) => hasTabletView || mode !== 'ipad').map(({ mode, label, title, Icon }) => (
               <button
                 key={mode}
                 onClick={() => onSelectDeviceMode(mode)}

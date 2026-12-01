@@ -270,7 +270,6 @@ export const LUXURY_PORTFOLIO_PROJECTS: ClientCaseStudy[] = [
     summary:
       'Centralized administrative workspace and workforce platform for organizing roadmaps, tracking delivery milestones across Kanban sprints, and managing cross-functional team productivity.',
     imageSrc: '/synapse_hrms_desktop.png',
-    tabletImageSrc: '/synapse_hrms_tablet.jpg',
     mobileImageSrc: '/synapse_hrms_mobile.jpg',
     deliverables: [
       'Interactive Kanban Sprint Workspace & Live Milestones',

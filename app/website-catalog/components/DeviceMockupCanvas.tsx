@@ -4,6 +4,7 @@ import { ClientCaseStudy, DeviceMode, LightboxView } from '../types';
 
 interface DeviceMockupCanvasProps {
   project: ClientCaseStudy;
+  hasTabletView: boolean;
   effectiveDeviceMode: DeviceMode;
   activeDesktopImage: string;
   activeLayoutIndex: number;
@@ -14,6 +15,7 @@ interface DeviceMockupCanvasProps {
 
 export function DeviceMockupCanvas({
   project,
+  hasTabletView,
   effectiveDeviceMode,
   activeDesktopImage,
   activeLayoutIndex,
@@ -105,26 +107,28 @@ export function DeviceMockupCanvas({
             </div>
 
             {/* 2. Left Foreground: Silver iPad Pro Mockup */}
-            <div
-              onClick={() => onSelectDeviceMode('ipad')}
-              className="absolute left-0 sm:-left-4 md:-left-6 bottom-0 w-[96px] xs:w-[112px] sm:w-[185px] md:w-[235px] z-20 transition-transform hover:scale-105 duration-300 cursor-pointer"
-              title="Click to focus on iPad View"
-            >
-              <div className="rounded-xl sm:rounded-2xl border-2 border-slate-300 bg-slate-100 p-1 sm:p-2 shadow-2xl ring-1 ring-slate-200/50">
-                <div className="relative aspect-[16/10] rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200">
-                  <img
-                    src={project.tabletImageSrc || project.imageSrc}
-                    alt="Tablet View"
-                    className={`w-full h-full object-cover ${
-                      project.category === 'RMS' ? 'bg-[#141416]' : 'bg-slate-50'
-                    } object-top`}
-                  />
-                  <div className="absolute top-1 left-1 text-[6px] sm:text-[7px] font-mono text-slate-700 bg-white/95 px-1 py-0.5 rounded shadow-2xs border border-slate-200 font-semibold">
-                    iPad
+            {hasTabletView && (
+              <div
+                onClick={() => onSelectDeviceMode('ipad')}
+                className="absolute left-0 sm:-left-4 md:-left-6 bottom-0 w-[96px] xs:w-[112px] sm:w-[185px] md:w-[235px] z-20 transition-transform hover:scale-105 duration-300 cursor-pointer"
+                title="Click to focus on iPad View"
+              >
+                <div className="rounded-xl sm:rounded-2xl border-2 border-slate-300 bg-slate-100 p-1 sm:p-2 shadow-2xl ring-1 ring-slate-200/50">
+                  <div className="relative aspect-[16/10] rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200">
+                    <img
+                      src={project.tabletImageSrc || project.imageSrc}
+                      alt="Tablet View"
+                      className={`w-full h-full object-cover ${
+                        project.category === 'RMS' ? 'bg-[#141416]' : 'bg-slate-50'
+                      } object-top`}
+                    />
+                    <div className="absolute top-1 left-1 text-[6px] sm:text-[7px] font-mono text-slate-700 bg-white/95 px-1 py-0.5 rounded shadow-2xs border border-slate-200 font-semibold">
+                      iPad
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* 3. Right Foreground: Silver iPhone 16 Pro Mockup */}
             <div

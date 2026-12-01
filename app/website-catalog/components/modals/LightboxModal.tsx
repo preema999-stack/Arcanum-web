@@ -7,6 +7,7 @@ interface LightboxModalProps {
   open: boolean;
   project: ClientCaseStudy;
   isLaptopOnly: boolean;
+  hasTabletView: boolean;
   lightboxView: LightboxView;
   activeDesktopImage: string;
   activeLayoutIndex: number;
@@ -20,15 +21,16 @@ const VIEW_TABS: {
   label: string;
   Icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { view: 'desktop', label: 'Desktop', Icon: Laptop },
-  { view: 'tablet', label: 'Tablet', Icon: Tablet },
-  { view: 'mobile', label: 'Mobile', Icon: Smartphone },
-];
+    { view: 'desktop', label: 'Desktop', Icon: Laptop },
+    { view: 'tablet', label: 'Tablet', Icon: Tablet },
+    { view: 'mobile', label: 'Mobile', Icon: Smartphone },
+  ];
 
 export function LightboxModal({
   open,
   project,
   isLaptopOnly,
+  hasTabletView,
   lightboxView,
   activeDesktopImage,
   activeLayoutIndex,
@@ -68,15 +70,14 @@ export function LightboxModal({
                 </div>
               ) : (
                 <div className="flex items-center space-x-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs font-mono text-xs">
-                  {VIEW_TABS.map(({ view, label, Icon }) => (
+                  {VIEW_TABS.filter(({ view }) => hasTabletView || view !== 'tablet').map(({ view, label, Icon }) => (
                     <button
                       key={view}
                       onClick={() => onSelectLightboxView(view)}
-                      className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg transition-all font-semibold ${
-                        lightboxView === view
+                      className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg transition-all font-semibold ${lightboxView === view
                           ? 'bg-blue-600 text-white shadow-2xs'
                           : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                        }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
                       <span className="hidden sm:inline">{label}</span>
@@ -108,11 +109,10 @@ export function LightboxModal({
                           <button
                             key={layout.label}
                             onClick={() => onSelectLayoutIndex(idx)}
-                            className={`px-3 py-1 rounded-lg transition-all font-semibold ${
-                              activeLayoutIndex === idx
+                            className={`px-3 py-1 rounded-lg transition-all font-semibold ${activeLayoutIndex === idx
                                 ? 'bg-blue-600 text-white shadow-2xs'
                                 : 'text-slate-600 hover:text-slate-900'
-                            }`}
+                              }`}
                           >
                             {layout.label}
                           </button>

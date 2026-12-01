@@ -79,7 +79,12 @@ export default function StandaloneLightWebsiteCatalogPage() {
     activeProject.category === 'RMS' ||
     activeProject.id === 'arc-rms' ||
     activeProject.id === 'arc-pos';
-  const effectiveDeviceMode: DeviceMode = isLaptopOnly ? 'macbook' : deviceMode;
+  const hasTabletView = activeProject.category !== 'Project Management';
+  const effectiveDeviceMode: DeviceMode = isLaptopOnly
+    ? 'macbook'
+    : !hasTabletView && deviceMode === 'ipad'
+      ? 'trio'
+      : deviceMode;
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % filteredProjects.length);
@@ -147,6 +152,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
           setActiveIndex(0);
         }}
         isLaptopOnly={isLaptopOnly}
+        hasTabletView={hasTabletView}
         effectiveDeviceMode={effectiveDeviceMode}
         onSelectDeviceMode={setDeviceMode}
       />
@@ -165,6 +171,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
 
           <DeviceMockupCanvas
             project={activeProject}
+            hasTabletView={hasTabletView}
             effectiveDeviceMode={effectiveDeviceMode}
             activeDesktopImage={activeDesktopImage}
             activeLayoutIndex={activeLayoutIndex}
@@ -209,6 +216,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
         open={lightboxOpen}
         project={activeProject}
         isLaptopOnly={isLaptopOnly}
+        hasTabletView={hasTabletView}
         lightboxView={lightboxView}
         activeDesktopImage={activeDesktopImage}
         activeLayoutIndex={activeLayoutIndex}
