@@ -86,6 +86,21 @@ export default function StandaloneLightWebsiteCatalogPage() {
       ? 'trio'
       : deviceMode;
 
+  const handleCycleView = () => {
+    if (isLaptopOnly) {
+      if (activeProject.layouts && activeProject.layouts.length > 1) {
+        setActiveLayoutIndex((prev) => (prev + 1) % activeProject.layouts!.length);
+      }
+      return;
+    }
+    const availableViews: DeviceMode[] = hasTabletView
+      ? ['trio', 'macbook', 'ipad', 'iphone']
+      : ['trio', 'macbook', 'iphone'];
+    const currentIdx = availableViews.indexOf(effectiveDeviceMode);
+    const nextView = availableViews[(currentIdx + 1) % availableViews.length];
+    setDeviceMode(nextView);
+  };
+
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % filteredProjects.length);
   };
@@ -171,12 +186,14 @@ export default function StandaloneLightWebsiteCatalogPage() {
 
           <DeviceMockupCanvas
             project={activeProject}
+            isLaptopOnly={isLaptopOnly}
             hasTabletView={hasTabletView}
             effectiveDeviceMode={effectiveDeviceMode}
             activeDesktopImage={activeDesktopImage}
             activeLayoutIndex={activeLayoutIndex}
             onSelectLayoutIndex={setActiveLayoutIndex}
             onSelectDeviceMode={setDeviceMode}
+            onCycleView={handleCycleView}
             onOpenLightbox={(view) => {
               setLightboxView(view);
               setLightboxOpen(true);

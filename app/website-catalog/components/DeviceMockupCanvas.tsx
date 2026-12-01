@@ -1,34 +1,52 @@
 import React from 'react';
-import { Lock, Maximize2, Sparkles } from 'lucide-react';
+import { ChevronRight, Lock, Maximize2, Sparkles } from 'lucide-react';
 import { ClientCaseStudy, DeviceMode, LightboxView } from '../types';
 
 interface DeviceMockupCanvasProps {
   project: ClientCaseStudy;
+  isLaptopOnly: boolean;
   hasTabletView: boolean;
   effectiveDeviceMode: DeviceMode;
   activeDesktopImage: string;
   activeLayoutIndex: number;
   onSelectLayoutIndex: (index: number) => void;
   onSelectDeviceMode: (mode: DeviceMode) => void;
+  onCycleView: () => void;
   onOpenLightbox: (view: LightboxView) => void;
 }
 
 export function DeviceMockupCanvas({
   project,
+  isLaptopOnly,
   hasTabletView,
   effectiveDeviceMode,
   activeDesktopImage,
   activeLayoutIndex,
   onSelectLayoutIndex,
   onSelectDeviceMode,
+  onCycleView,
   onOpenLightbox,
 }: DeviceMockupCanvasProps) {
   const displayUrl = project.mockUrl ? project.mockUrl.replace(/^https?:\/\//, '') : project.title;
+  const canCycleViews = !isLaptopOnly || Boolean(project.layouts && project.layouts.length > 1);
 
   return (
     <div className="lg:col-span-7 flex flex-col justify-center items-center relative py-2 sm:py-6 w-full overflow-hidden">
       {/* Soft Pedestal Shadow */}
       <div className="absolute inset-x-4 sm:inset-x-12 bottom-6 h-12 bg-slate-400/20 blur-2xl rounded-full pointer-events-none" />
+
+      {/* Right-side Next View / Layout Cycle Button */}
+      {canCycleViews && (
+        <button
+          type="button"
+          onClick={onCycleView}
+          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-40 p-2 sm:p-2.5 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-blue-600 border border-slate-200 shadow-lg backdrop-blur-sm transition-all hover:scale-105 active:scale-95"
+          title={isLaptopOnly ? 'Next Layout' : 'Next Device View'}
+          aria-label={isLaptopOnly ? 'Next Layout' : 'Next Device View'}
+        >
+          <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
+        </button>
+      )}
 
       {/* OPTION A: TRI-DEVICE STUDIO COMPOSITION (Silver Metallic) */}
       {effectiveDeviceMode === 'trio' && (
@@ -233,7 +251,9 @@ export function DeviceMockupCanvas({
                 <img
                   src={activeDesktopImage}
                   alt={project.title}
-                  className="w-full h-auto block object-top"
+                  onClick={canCycleViews ? onCycleView : undefined}
+                  title={canCycleViews ? 'Click to switch view' : undefined}
+                  className={`w-full h-auto block object-top ${canCycleViews ? 'cursor-pointer' : ''}`}
                 />
               )}
             </div>
@@ -277,7 +297,9 @@ export function DeviceMockupCanvas({
               <img
                 src={project.tabletImageSrc || project.imageSrc}
                 alt={project.title}
-                className="w-full h-auto min-h-full block object-top"
+                onClick={onCycleView}
+                title="Click to switch view"
+                className="w-full h-auto min-h-full block object-top cursor-pointer"
               />
             </div>
 
@@ -312,7 +334,9 @@ export function DeviceMockupCanvas({
               <img
                 src={project.mobileImageSrc || project.imageSrc}
                 alt={project.title}
-                className="w-full h-auto min-h-full block object-top"
+                onClick={onCycleView}
+                title="Click to switch view"
+                className="w-full h-auto min-h-full block object-top cursor-pointer"
               />
             </div>
 
