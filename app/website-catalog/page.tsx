@@ -946,7 +946,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                       title="Click to focus on iPad View"
                     >
                       <div className="rounded-xl sm:rounded-2xl border-2 border-slate-300 bg-slate-100 p-1 sm:p-2 shadow-2xl ring-1 ring-slate-200/50">
-                        <div className="relative aspect-[4/3] rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200">
+                        <div className="relative aspect-[16/10] rounded-lg sm:rounded-xl overflow-hidden bg-white border border-slate-200">
                           <img
                             src={activeProject.tabletImageSrc || activeProject.imageSrc}
                             alt="Tablet View"
@@ -1113,7 +1113,7 @@ export default function StandaloneLightWebsiteCatalogPage() {
                     </div>
 
                     {/* Scrollable iPad Screen (Landscape) */}
-                    <div className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-y-auto overscroll-contain no-scrollbar bg-white border border-slate-200 shadow-inner">
+                    <div className="relative aspect-[16/10] rounded-xl sm:rounded-2xl overflow-y-auto overscroll-contain no-scrollbar bg-white border border-slate-200 shadow-inner">
                       <img
                         src={activeProject.tabletImageSrc || activeProject.imageSrc}
                         alt={activeProject.title}
